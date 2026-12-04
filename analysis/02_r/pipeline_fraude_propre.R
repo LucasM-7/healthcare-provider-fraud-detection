@@ -616,9 +616,8 @@ df_t %>%
 # n'est pas expliqué : effet de taille résiduel ou vraie évolution, non tranchable ici.
 
 
-
 # ---------------------------------------------------------------------
-# 13. Export pour Python : mêmes prestataires, mêmes parts de CV
+# Export pour Python : mêmes prestataires, mêmes parts de CV
 # ---------------------------------------------------------------------
 fold_id <- rep(NA_integer_, nrow(train_df))
 for (i in seq_along(folds)) fold_id[folds[[i]]] <- i
@@ -628,3 +627,19 @@ export <- bind_rows(
   test_df  %>% mutate(ensemble = "test",  fold = NA_integer_)
 )
 write.csv(export, "df_split_R.csv", row.names = FALSE)
+
+
+# ---------------------------------------------------------------------
+# Export des coefficients du GLM final pour l'application Streamlit
+# ---------------------------------------------------------------------
+coefs <- coef(glm_final)
+write.csv(data.frame(terme = names(coefs), coef = as.numeric(coefs)),
+          "glm_coefficients.csv", row.names = FALSE)
+
+
+
+
+
+
+
+  
