@@ -614,3 +614,17 @@ df_t %>%
 # d'environ 16 %, soit un peu plus de la moitié du saut.
 # Le reste (gros prestataires : 32,6 % de fraude dans le test contre 22,2 % dans le train)
 # n'est pas expliqué : effet de taille résiduel ou vraie évolution, non tranchable ici.
+
+
+
+# ---------------------------------------------------------------------
+# 13. Export pour Python : mêmes prestataires, mêmes parts de CV
+# ---------------------------------------------------------------------
+fold_id <- rep(NA_integer_, nrow(train_df))
+for (i in seq_along(folds)) fold_id[folds[[i]]] <- i
+
+export <- bind_rows(
+  train_df %>% mutate(ensemble = "train", fold = fold_id),
+  test_df  %>% mutate(ensemble = "test",  fold = NA_integer_)
+)
+write.csv(export, "df_split_R.csv", row.names = FALSE)
