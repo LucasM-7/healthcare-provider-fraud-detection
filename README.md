@@ -194,7 +194,7 @@ healthcare-provider-fraud-detection/
     ├── 02_r/
     │   └── pipeline_fraude_propre.R   # Audit, EDA, VIF, GLM, CV, LASSO/EN, seuil, test, validation temporelle
     └── 03_python/
-        └── xgboost_fraude.ipynb       # XGBoost et GLM sur les mêmes parts, SHAP
+        └── xgboost_fraude.py      # XGBoost et GLM sur les mêmes parts, SHAP
 ```
 
 ## Pistes d'amélioration
