@@ -4,7 +4,7 @@
 
 Projet construit sur le dataset *Healthcare Provider Fraud Detection* (claims santé US), avec l'objectif de prédire, à partir du comportement agrégé d'un prestataire de soins, sa probabilité d'être frauduleux.
 
-**Application interactive :** en cours de réalisation (Streamlit), voir la section « Dashboard interactif ».
+**Application interactive :** [fraude-sante.streamlit.app](https://fraude-sante.streamlit.app) (Streamlit) : saisie du profil d'un prestataire, probabilité de fraude estimée par le GLM et décision de contrôle au seuil de 0,35.
 
 ---
 
@@ -22,6 +22,7 @@ Un assureur santé ne peut pas auditer tous ses prestataires : auditer coûte ch
 | Exploration & jointures | **SQL** (DBeaver + SQLite) | Jointure des 3 tables sources (`Train`, `Train_Inpatientdata`, `Train_Outpatientdata`), agrégation au niveau prestataire (9 variables) et date de dernière activité |
 | Modélisation statistique | **R** (glm, glmnet, caret, car, pROC, PRROC) | Audit des données, EDA, multicolinéarité, GLM, validation croisée, LASSO / Elastic Net, seuil de décision, test final, validation temporelle |
 | Comparaison ML | **Python** (scikit-learn, XGBoost, SHAP) | Comparaison XGBoost sur les mêmes parts que R, GLM Python de contrôle, explication SHAP |
+| Application | **Streamlit** | Interface de démonstration : probabilité de fraude du GLM et décision de contrôle selon le seuil, le coût et le gain |
 
 ## Méthodologie
 
@@ -176,7 +177,7 @@ Un projet de data science n'est pas linéaire, voici les erreurs rencontrées en
 
 ## Dashboard interactif
 
-Une application Streamlit est prévue : saisie du profil d'un prestataire, probabilité de fraude estimée par le GLM, décision de contrôle au seuil de 0,35, et curseurs pour le coût d'un contrôle, le gain d'une fraude et la capacité.
+L'application [fraude-sante.streamlit.app](https://fraude-sante.streamlit.app) applique le GLM final : elle lit ses coefficients (exportés depuis R, dossier `streamlit_artifacts`), applique la formule à un profil saisi (5 variables, en `log1p`) et compare la probabilité au seuil de 0,35. Des curseurs permettent de modifier le seuil, le coût d'un contrôle et le gain d'une fraude, un encadré détaille la contribution de chaque variable. Outil de démonstration : les montants sont des hypothèses.
 
 ## Données
 
@@ -188,18 +189,20 @@ Dataset source : [Healthcare Provider Fraud Detection](https://www.kaggle.com/da
 healthcare-provider-fraud-detection/
 ├── README.md
 ├── requirements.txt
+├── app.py                             # Application Streamlit (GLM, seuil de 0,35)
+├── streamlit_artifacts/
+│   └── glm_coefficients.csv           # Coefficients du GLM final, exportés depuis R
 └── analysis/
     ├── 01_sql/
     │   └── socle_fraude_propre.sql    # Jointures, agrégation (9 variables), date de dernière activité
     ├── 02_r/
     │   └── pipeline_fraude_propre.R   # Audit, EDA, VIF, GLM, CV, LASSO/EN, seuil, test, validation temporelle
     └── 03_python/
-        └── xgboost_fraude.py      # XGBoost et GLM sur les mêmes parts, SHAP
+        └── xgboost_fraude.py          # XGBoost et GLM sur les mêmes parts, SHAP
 ```
 
 ## Pistes d'amélioration
 
-- Réaliser l'application Streamlit (GLM, seuil de 0,35, curseurs pour le coût, le gain et la capacité).
 - Recalculer les variables de la validation temporelle avec les seuls claims antérieurs à la coupure, et tester plusieurs points de coupure.
 - Régler finement XGBoost à l'intérieur des parts d'entraînement, pour vérifier qu'un modèle réglé ne dépasse pas le GLM.
 - Mettre en place un suivi de la performance et un ajustement du seuil dans le temps (la prévalence peut changer).
