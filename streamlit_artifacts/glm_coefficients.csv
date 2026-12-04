@@ -1,0 +1,7 @@
+"terme","coef"
+"(Intercept)",-24.1388785224422
+"nb_hospit",-0.33712868490812
+"nb_outpatient",-0.0600047400793724
+"total_reimbursed",1.89098575125613
+"avg_reimbursed_inp",0.12432946765878
+"avg_reimbursed_out",0.0145663191618812
