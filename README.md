@@ -171,7 +171,7 @@ Un projet de data science n'est pas linéaire, voici les erreurs rencontrées en
 
 1. **Fuite de données sur le seuil de décision** (première version). La première version calibrait et évaluait le seuil sur l'ensemble du dataset. → Split stratifié strict et seuil calibré uniquement sur des prédictions out-of-fold du train.
 2. **Test utilisé pour comparer les modèles** (première version). Choisir le modèle d'après ses scores sur le test est une fuite subtile. → Dans la version actuelle, la comparaison se fait en validation croisée, sur les mêmes parts, et le test n'est ouvert qu'une fois.
-3. **Non-reproductibilité malgré un `set.seed()` fixé** (première version) : une mise à jour de package avait changé les résultats. → `renv` en R, `requirements.txt` en Python, et parts de validation croisée exportées de R vers Python pour que les deux comparent exactement les mêmes prestataires.
+3. **Non-reproductibilité malgré un `set.seed()` fixé** (première version) : une mise à jour de package avait changé les résultats. → `requirements.txt` en Python, et parts de validation croisée exportées de R vers Python pour que les deux comparent exactement les mêmes prestataires.
 4. **`vif()` plantait sur le modèle complet** (`there are aliased coefficients in the model`) : le modèle à 9 variables contient une identité exacte. → Diagnostic avec `alias()` d'abord, puis VIF itératif.
 5. **Commentaire SQL inexact sur le fan-out** : joindre deux tables à granularité fine gonfle les `SUM` (et les `COUNT` sans `DISTINCT`) ; le contre-exemple utilisait `COUNT(DISTINCT ...)`, qui masque le problème pour les comptages. → Commentaire corrigé, agrégation avant jointure conservée.
 
