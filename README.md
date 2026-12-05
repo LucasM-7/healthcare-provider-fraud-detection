@@ -210,4 +210,4 @@ healthcare-provider-fraud-detection/
 
 ---
 
-*Projet réalisé par Lucas M. dans le cadre d'une préparation à des postes de data scientist en assurance / mutuelle.*
+*Projet réalisé par Lucas M. dans le cadre d'une préparation à des postes de data scientist - Statisticien junior *
