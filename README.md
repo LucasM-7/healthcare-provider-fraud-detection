@@ -1,8 +1,8 @@
 # Healthcare Provider Fraud Detection
 
-**Pipeline complet SQL → R → Python, refait avec un protocole d'évaluation plus rigoureux : validation croisée, seuil de décision fondé sur les coûts et la capacité de contrôle, test utilisé une seule fois.**
+**Pipeline complet SQL → R → Python, avec un protocole d'évaluation rigoureux : validation croisée, seuil de décision fondé sur les coûts et la capacité de contrôle, test utilisé une seule fois.**
 
-Projet construit sur le dataset *Healthcare Provider Fraud Detection* (claims santé US), avec l'objectif de prédire, à partir du comportement agrégé d'un prestataire de soins, sa probabilité d'être frauduleux.
+Projet construit sur le dataset *Healthcare Provider Fraud Detection* 
 
 **Application interactive :** [fraude-sante.streamlit.app](https://fraude-sante.streamlit.app) (Streamlit) : saisie du profil d'un prestataire, probabilité de fraude estimée par le GLM et décision de contrôle au seuil de 0,35.
 
