@@ -159,7 +159,7 @@ Ce projet est la seconde version d'un premier pipeline (LASSO et XGBoost). Voici
 |---|---|---|---|
 | **Évaluation** | ROC-AUC et PR-AUC sur le test, un seul découpage | CV stratifiée en 5 parts, PR-AUC, test ouvert une seule fois | Choisir le modèle sur le test, c'est le laisser influencer le choix. La PR-AUC convient mieux à une classe rare (9 %). |
 | **Comparaison des modèles** | Chaque modèle sur le test | Mêmes 5 parts pour tous, comparaison part par part | Pour qu'un écart vienne du modèle, pas du hasard du découpage. |
-| **Variables** | 9 variables, sélection par le LASSO (3 en R, 6 en Python, instable) | 5 variables choisies via `alias`, VIF et sens métier | Les variables redondantes rendaient les coefficients instables. |
+| **Variables** | 9 variables conservées ; redondances diagnostiquées mais non traitées, le LASSO choisissait (3 en R, 6 en Python, instable) | 5 variables choisies via `alias`, VIF et sens métier | Les variables redondantes rendaient les coefficients instables. |
 | **Modèle retenu** | LASSO (le GLM n'était qu'une baseline à 2 variables) | GLM à 5 variables | Modèles équivalents (PR-AUC de 0,69 à 0,70) : on garde le plus simple et explicable. |
 | **Seuil de décision** | Seuil de coût (0,019) et seuil de Youden | Seuil sur coûts **et capacité de contrôle** (0,35) | La capacité des enquêteurs est une contrainte réelle. |
 
