@@ -1,6 +1,7 @@
 # Healthcare Provider Fraud Detection
 
-**Pipeline complet SQL → R → Python, avec un protocole d'évaluation rigoureux : validation croisée, seuil de décision fondé sur les coûts et la capacité de contrôle, test utilisé une seule fois.**
+**Pipeline complet SQL → R → Python, refait avec un protocole d'évaluation plus rigoureux : validation croisée, seuil de décision fondé sur les coûts et la capacité de contrôle, test utilisé une seule fois.
+Le modèle n'est pas plus performant que dans la première version : ce sont la fiabilité des mesures et le réalisme de la décision qui ont changé (voir « Évolution du projet »)**
 
 Projet construit sur le dataset *Healthcare Provider Fraud Detection* 
 
