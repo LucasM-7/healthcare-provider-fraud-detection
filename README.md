@@ -1,4 +1,4 @@
-# Détection de fraude santé (Healthcare Provider Fraud Detection)
+# Healthcare Provider Fraud Detection
 
 **Pipeline complet SQL → R → Python, refait avec un protocole d'évaluation plus rigoureux : validation croisée, seuil de décision fondé sur les coûts et la capacité de contrôle, test utilisé une seule fois.**
 
