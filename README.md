@@ -106,7 +106,7 @@ Un signal domine (`total_reimbursed`), avec un effet quasi monotone : peu de non
 | 15 % | 0,21 | 634 | 317 | 50 % | 78 % | 697 400 € |
 | Aucune | 0,16 | 750 | 337 | 45 % | 83 % | 711 000 € |
 
-Les 400 €, 3 000 € et la capacité sont des **hypothèses** (en entreprise, elles viendraient du métier). La précision reste au-dessus du minimum rentable (13,3 %) à toutes les capacités. Les gains sont décroissants : de 15 % à « aucune limite », les 116 contrôles supplémentaires ne trouvent que 20 fraudeurs (17 % de précision). Le seuil n'est donc pas un optimum absolu : il dépend des hypothèses.
+Les 400 €, 3 000 € et la capacité sont des **hypothèses** (en entreprise, elles viendraient du métier). La précision reste au-dessus du minimum rentable (13,3 %) à toutes les capacités. Les gains sont décroissants : de 15 % à « aucune limite », les 116 contrôles supplémentaires ne trouvent que 20 fraudeurs, soit 17 % de précision sur ces contrôles ajoutés (contre 50 % pour l'ensemble à 15 %) 
 
 ### Évaluation finale sur le test (1081 prestataires, 101 fraudeurs), utilisé une seule fois
 
