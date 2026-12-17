@@ -207,6 +207,9 @@ healthcare-provider-fraud-detection/
 - Régler finement XGBoost à l'intérieur des parts d'entraînement, pour vérifier qu'un modèle réglé ne dépasse pas le GLM.
 - Mettre en place un suivi de la performance et un ajustement du seuil dans le temps (la prévalence peut changer).
 - Remplacer les hypothèses de coût, de gain et de capacité par les vraies valeurs métier.
+- Exploiter la table des bénéficiaires (patients distincts, maladies chroniques…) pour enrichir les variables.
+- Vérifier la calibration des probabilités (courbe de calibration, score de Brier), puisque l'application affiche une probabilité.
+- Estimer des intervalles de confiance par bootstrap pour la précision et le rappel sur le test.
 
 ---
 
